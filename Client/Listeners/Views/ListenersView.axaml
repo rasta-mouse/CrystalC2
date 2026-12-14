@@ -1,0 +1,41 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:Client.Listeners.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="Client.Listeners.Views.ListenersView"
+             x:DataType="vm:ListenersViewModel">
+    
+    <DockPanel LastChildFill="True">
+        
+        <StackPanel DockPanel.Dock="Bottom"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Center"
+                    Spacing="10"
+                    Margin="10">
+            <Button Content="Select"
+                    IsVisible="{Binding DialogMode}"
+                    Command="{Binding SelectListenerCommand}"
+                    CommandParameter="{Binding SelectedListener}"/>
+            <Button Content="Create" Command="{Binding CreateListenerCommand}"/>
+            <Button Content="Delete" Command="{Binding DeleteListenerCommand}"
+                    CommandParameter="{Binding SelectedListener}"/>
+        </StackPanel>
+        
+        <TableView DockPanel.Dock="Top"
+                   ItemsSource="{Binding Listeners}"
+                   SelectedItem="{Binding SelectedListener}">
+            
+            <TableView.Columns>
+                <TableViewColumn Header="name" Binding="{Binding Name}" />
+                <TableViewColumn Header="port" Binding="{Binding BindPort}" />
+                <TableViewColumn Header="x86" Binding="{Binding X86LibName}" />
+                <TableViewColumn Header="x64" Binding="{Binding X64LibName}" />
+                <TableViewColumn Header="vars" Binding="{Binding Environment}" />
+            </TableView.Columns>
+        </TableView>
+        
+    </DockPanel>
+    
+</UserControl>

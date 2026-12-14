@@ -1,0 +1,52 @@
+﻿syntax = "proto3";
+
+option csharp_namespace = "CrystalC2.Listeners.Services";
+
+package listeners;
+
+import "google/protobuf/empty.proto";
+
+service ListenerProtoService {
+  rpc CreateListener(CreateListenerRequest) returns (ListenerEvent);
+  rpc ListListeners(google.protobuf.Empty) returns (stream ListenerInfo);
+  rpc DeleteListener(DeleteListenerRequest) returns (ListenerEvent);
+  rpc StreamEvents(google.protobuf.Empty) returns (stream ListenerEvent);
+}
+
+message ListenerEvent {
+  ListenerEventType type         = 1;
+  optional ListenerInfo listener = 2;
+  repeated string errors         = 3;
+}
+
+enum ListenerEventType {
+  LISTENER_EVENT_UNKNOWN = 0;
+  LISTENER_EVENT_ADDED   = 1;
+  LISTENER_EVENT_DELETED = 2;
+  LISTENER_EVENT_ERROR   = 3;
+}
+
+message ListenerInfo {
+  uint32 id                     = 1;
+  string name                   = 2;
+  uint32 bind_port              = 3;
+  optional string x86_file_name = 4;
+  optional bytes  x86_file      = 5;
+  optional string x64_file_name = 6;
+  optional bytes  x64_file      = 7;
+  optional string variables     = 8;
+}
+
+message CreateListenerRequest {
+  string name                   = 1;
+  uint32 bind_port              = 2;
+  optional string x86_file_name = 3;
+  optional bytes  x86_file      = 4;
+  optional string x64_file_name = 5;
+  optional bytes  x64_file      = 6;
+  optional string variables     = 7;
+}
+
+message DeleteListenerRequest {
+  uint32 id = 1;
+}

@@ -1,0 +1,37 @@
+﻿syntax = "proto3";
+
+option csharp_namespace = "CrystalC2.Tasks.Services";
+
+package tasks;
+
+service TaskProtoService {
+  rpc StreamTask (TaskRequest) returns (stream TaskEvent);
+}
+
+message TaskRequest {
+  uint32 beacon_id         = 1;
+  uint32 command_id        = 2;
+  optional bytes task_data = 3;
+}
+
+message TaskEvent {
+  TaskEventType type = 1;
+  TaskInfo info      = 2;
+}
+
+message TaskInfo {
+  uint32 task_id        = 1;
+  uint32 command_id     = 2;
+  optional bytes data   = 3;
+  optional bytes output = 4;
+}
+
+enum TaskEventType {
+  TASK_STATUS_UNKNOWN   = 0;
+  TASK_STATUS_ERROR     = 1;
+  TASK_STATUS_PENDING   = 2;
+  TASK_STATUS_TASKED    = 3;
+  TASK_STATUS_CANCELLED = 4;
+  TASK_STATUS_OUTPUT    = 5;
+  TASK_STATUS_COMPLETE  = 6;
+}

@@ -1,0 +1,45 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:controls="using:Client.Sessions.Controls"
+                    xmlns:m="using:Client.Sessions.Models">
+
+    <ControlTheme x:Key="{x:Type controls:CommandBox}" TargetType="controls:CommandBox">
+        <Setter Property="Template">
+            <ControlTemplate>
+                <StackPanel>
+
+                    <TextBox Name="PART_TextBox"
+                             Text="{Binding Text, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}"
+                             PlaceholderText="{TemplateBinding Watermark}"
+                             Margin="5"/>
+
+                    <Popup Name="PART_Popup"
+                           IsLightDismissEnabled="True">
+                        <Border Background="{DynamicResource ControlFillColorDefaultBrush}"
+                                BorderBrush="{DynamicResource ControlStrongStrokeColorDefaultBrush}"
+                                BorderThickness="1"
+                                CornerRadius="4"
+                                MinWidth="260"
+                                MaxHeight="300">
+                            <ListBox Name="PART_List"
+                                     Focusable="False"
+                                     BorderThickness="0"
+                                     Background="Transparent">
+                                <ListBox.ItemTemplate>
+                                    <DataTemplate DataType="m:CommandModel">
+                                        <StackPanel Margin="4,2">
+                                            <TextBlock Text="{Binding Name}" FontWeight="SemiBold"/>
+                                            <TextBlock Text="{Binding Usage}" FontSize="10" Opacity="0.7"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </ListBox.ItemTemplate>
+                            </ListBox>
+                        </Border>
+                    </Popup>
+
+                </StackPanel>
+            </ControlTemplate>
+        </Setter>
+    </ControlTheme>
+
+</ResourceDictionary>

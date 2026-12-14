@@ -1,0 +1,30 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:Client.Sessions.ViewModels"
+             xmlns:ctrl="using:Client.Sessions.Controls"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="Client.Sessions.Views.InteractView"
+             x:DataType="vm:InteractViewModel">
+
+    <UserControl.KeyBindings>
+        <KeyBinding Gesture="Ctrl+K" Command="{Binding ClearOutputsCommand}" />
+    </UserControl.KeyBindings>
+
+    <DockPanel LastChildFill="True">
+
+        <ctrl:CommandBox x:Name="CommandInput"
+                             DockPanel.Dock="Bottom"
+                             Commands="{Binding Commands}"
+                             Text="{Binding CommandText}"
+                             ExecuteCommand="{Binding ExecuteCommand}"
+                             Watermark="beacon>" />
+
+        <ItemsControl DockPanel.Dock="Top"
+                      ItemsSource="{Binding TaskOutputs}"
+                      Margin="5"/>
+
+    </DockPanel>
+
+</UserControl>

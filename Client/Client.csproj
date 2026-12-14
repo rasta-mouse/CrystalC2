@@ -1,0 +1,87 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <OutputType>WinExe</OutputType>
+        <TargetFramework>net10.0</TargetFramework>
+        <Nullable>enable</Nullable>
+        <ApplicationManifest>app.manifest</ApplicationManifest>
+        <AssemblyName>CrystalC2</AssemblyName>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <AvaloniaResource Include="Assets\**"/>
+    </ItemGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Avalonia" Version="12.1.5"/>
+        <PackageReference Include="Avalonia.Desktop" Version="12.1.5"/>
+        <PackageReference Include="Avalonia.Themes.Fluent" Version="12.1.5"/>
+        <PackageReference Include="Avalonia.Fonts.Inter" Version="12.1.5"/>
+        <PackageReference Include="AvaloniaUI.DiagnosticsSupport" Version="2.2.3">
+            <IncludeAssets Condition="'$(Configuration)' != 'Debug'">None</IncludeAssets>
+            <PrivateAssets Condition="'$(Configuration)' != 'Debug'">All</PrivateAssets>
+        </PackageReference>
+        <PackageReference Include="FluentAvaloniaUI" Version="3.1.0" />
+        <PackageReference Include="FluentIcons.Avalonia.Fluent" Version="2.1.345" />
+        <PackageReference Include="Google.Protobuf" Version="3.36.2" />
+        <PackageReference Include="Grpc.Net.Client" Version="2.85.0" />
+        <PackageReference Include="Grpc.Tools" Version="2.85.0">
+          <PrivateAssets>all</PrivateAssets>
+          <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+        </PackageReference>
+        <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="11.0.0" />
+        <PackageReference Include="NLua" Version="1.7.9" />
+        <PackageReference Include="ReactiveUI.Avalonia" Version="12.0.3"/>
+    </ItemGroup>
+
+    <ItemGroup>
+      <Compile Update="Main\Views\MainWindow.axaml.cs">
+        <DependentUpon>MainWindow.axaml</DependentUpon>
+        <SubType>Code</SubType>
+      </Compile>
+    </ItemGroup>
+
+    <ItemGroup>
+      <Protobuf Include="..\Server\Listeners\Services\listeners.proto" GrpcServices="Client">
+        <Link>Listeners\Services\listeners.proto</Link>
+      </Protobuf>
+    </ItemGroup>
+
+    <ItemGroup>
+      <Protobuf Include="..\Server\Sessions\Services\sessions.proto" GrpcServices="Client">
+        <Link>Sessions\Services\sessions.proto</Link>
+      </Protobuf>
+    </ItemGroup>
+
+    <ItemGroup>
+        <Protobuf Include="..\Server\Artefacts\Services\artefacts.proto" GrpcServices="Client">
+          <Link>Artefacts\Services\artefacts.proto</Link>
+        </Protobuf>
+    </ItemGroup>
+
+    <ItemGroup>
+        <Protobuf Include="..\Server\Tasks\Services\tasks.proto" GrpcServices="Client">
+            <Link>Tasks\Services\tasks.proto</Link>
+        </Protobuf>
+    </ItemGroup>
+
+    <ItemGroup>
+      <None Include="..\Beacon\beacon.x64.o">
+        <Link>External\beacon.x64.o</Link>
+        <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      </None>
+      <None Include="..\Beacon\beacon.x86.o">
+        <Link>External\beacon.x86.o</Link>
+        <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      </None>
+    </ItemGroup>
+
+    <ItemGroup>
+      <None Update="External\crystalpalace.jar">
+        <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      </None>
+      <None Update="External\beacon.spec">
+        <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      </None>
+    </ItemGroup>
+    
+</Project>

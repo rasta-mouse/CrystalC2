@@ -1,0 +1,45 @@
+﻿syntax = "proto3";
+
+option csharp_namespace = "CrystalC2.Artefacts.Services";
+
+package artefacts;
+
+import "google/protobuf/empty.proto";
+import "google/protobuf/timestamp.proto";
+
+service ArtefactProtoService {
+  rpc CreateArtefact(CreateArtefactRequest) returns (ArtefactEvent);
+  rpc ListArtefacts(google.protobuf.Empty) returns (stream ArtefactInfo);
+  rpc DeleteArtefact(DeleteArtefactRequest) returns (ArtefactEvent);
+  rpc StreamEvents(google.protobuf.Empty) returns (stream ArtefactEvent);
+}
+
+message ArtefactEvent {
+  ArtefactEventType type = 1;
+  ArtefactInfo artefact  = 2;
+  repeated string errors = 3;
+}
+
+enum ArtefactEventType {
+  ARTEFACT_EVENT_UNKNOWN = 0;
+  ARTEFACT_EVENT_CREATED = 1;
+  ARTEFACT_EVENT_DELETED = 2;
+  ARTEFACT_EVENT_ERROR   = 3;
+}
+
+message ArtefactInfo {
+  uint32 id                              = 1;
+  string name                            = 2;
+  bytes  bytes                           = 3;
+  string creator                         = 4;
+  google.protobuf.Timestamp date_created = 5;
+}
+
+message CreateArtefactRequest {
+  string name  = 1;
+  bytes  bytes = 2;
+}
+
+message DeleteArtefactRequest {
+  uint32 id = 1;
+}

@@ -1,0 +1,135 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:Client.Sessions.ViewModels"
+             xmlns:m="using:Client.Sessions.Models"
+             xmlns:ui="using:FluentAvalonia.UI.Controls"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="Client.Sessions.Views.SessionsView"
+             x:DataType="vm:SessionsViewModel">
+    
+    <UserControl.Styles>
+      <Style Selector="Border.chip">
+          <Setter Property="CornerRadius" Value="8"/>
+          <Setter Property="Padding" Value="6,1"/>
+          <Setter Property="Background" Value="{DynamicResource ControlFillColorSecondaryBrush}"/>
+      </Style>
+      <Style Selector="Border.chip > TextBlock">
+          <Setter Property="FontSize" Value="11"/>
+      </Style>
+        <Style Selector="Border.chip.green">
+            <Setter Property="Background" Value="#00843D"/>
+        </Style>
+        <Style Selector="Border.chip.blue">
+            <Setter Property="Background" Value="#005EB8"/>
+        </Style>
+        <Style Selector="Border.chip.orange">
+            <Setter Property="Background" Value="#CA5B1F"/>
+        </Style>
+        <Style Selector="Border.chip.red">
+          <Setter Property="Background" Value="#C8102E"/>
+      </Style>
+        <Style Selector="Border.chip.grey">
+            <Setter Property="Background" Value="#aaaaaa"/>
+        </Style>
+  </UserControl.Styles>
+    
+    <Grid RowDefinitions="*,4,*">
+        
+        <TableView Grid.Row="0"
+                   ItemsSource="{Binding Sessions}"
+                   SelectedItem="{Binding HighlightedSession}">
+            
+        <TableView.Styles>
+          <Style Selector="TableViewRow">                                                                                                                                                                                                                                                                          
+              <Setter Property="ContextFlyout">
+                  <MenuFlyout x:DataType="m:SessionModel">
+                      <MenuItem Header="Interact"
+                                IsEnabled="{Binding IsAlive}"
+                                Command="{Binding $parent[TableView].((vm:SessionsViewModel)DataContext).InteractCommand}"
+                                CommandParameter="{Binding}"/>
+                      <Separator/>
+                      <MenuItem Header="Remove"
+                                Command="{Binding $parent[TableView].((vm:SessionsViewModel)DataContext).RemoveCommand}"
+                                CommandParameter="{Binding}"/>
+                      <MenuItem Header="Exit"
+                                IsEnabled="{Binding IsAlive}"
+                                Command="{Binding $parent[TableView].((vm:SessionsViewModel)DataContext).ExitCommand}"
+                                CommandParameter="{Binding}"/>
+                  </MenuFlyout>
+              </Setter>
+          </Style>
+        </TableView.Styles>
+            
+            <TableView.Columns>
+                <TableViewColumn Header="user" Binding="{Binding User}" />
+                <TableViewColumn Header="host" Binding="{Binding Host}" />
+                <TableViewColumn Header="process" Binding="{Binding Process}" />
+                <TableViewColumn Header="pid" Binding="{Binding ProcessId}" />
+                
+                 <TableViewColumn Header="flags">
+                  <TableViewColumn.CellTemplate>
+                      <DataTemplate DataType="m:SessionModel">
+                          <StackPanel Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
+                              <Border Classes="chip blue">
+                                  <TextBlock Text="{Binding ChipSessionArch}"/>
+                              </Border>
+                              <Border Classes="chip blue">
+                                  <TextBlock Text="{Binding ChipSystemArch}"/>
+                              </Border>
+                              <Border Classes="chip blue" IsVisible="{Binding IsElevated}">
+                                  <TextBlock Text="elevated"/>
+                              </Border>
+                          </StackPanel>
+                      </DataTemplate>
+                  </TableViewColumn.CellTemplate>
+              </TableViewColumn>
+                
+                <TableViewColumn Header="sleep" Binding="{Binding SleepJitter}" />
+                <TableViewColumn Header="last" Binding="{Binding Last}" />
+                
+                <TableViewColumn Header="status">
+                    <TableViewColumn.CellTemplate>
+                        <DataTemplate DataType="m:SessionModel">
+                            <StackPanel Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
+                                <Border Classes="chip green" IsVisible="{Binding IsAlive}">
+                                    <TextBlock Text="alive and kickin"/>
+                                </Border>
+                                <Border Classes="chip orange" IsVisible="{Binding IsLost}">
+                                    <TextBlock Text="not lookin too hot" Foreground="Black"/>
+                                </Border>
+                                <Border Classes="chip red" IsVisible="{Binding IsDead}">
+                                    <TextBlock Text="dead in the water"/>
+                                </Border>
+                            </StackPanel>
+                        </DataTemplate>
+                    </TableViewColumn.CellTemplate>
+                </TableViewColumn>
+                
+            </TableView.Columns>
+        </TableView>
+        
+        <GridSplitter Grid.Row="1" ResizeDirection="Rows"/>
+        
+        <ui:FATabView Grid.Row="2"
+                      TabCloseRequested="FATabView_OnTabCloseRequested"
+                      TabItemsSource="{Binding SessionTabs}"
+                      SelectedItem="{Binding CurrentTab}"
+                      IsAddTabButtonVisible="False"
+                      TabWidthMode="SizeToContent"
+                      CloseButtonOverlayMode="Auto"
+                      TabStripLocation="Top">
+
+            <ui:FATabView.TabItemTemplate>
+                <DataTemplate DataType="m:TabItemModel">
+                    <ui:FATabViewItem Header="{Binding Header}"
+                                      IconSource="{Binding Icon}"
+                                      Content="{Binding Content}" />
+                </DataTemplate>
+            </ui:FATabView.TabItemTemplate>
+        </ui:FATabView>
+        
+    </Grid>
+    
+</UserControl>

@@ -1,0 +1,53 @@
+﻿syntax = "proto3";
+
+option csharp_namespace = "CrystalC2.Sessions.Services";
+
+package sessions;
+
+import "google/protobuf/empty.proto";
+import "google/protobuf/timestamp.proto";
+
+service SessionProtoService {
+  rpc ListSessions  (google.protobuf.Empty) returns (stream BeaconSession);
+  rpc StreamEvents  (google.protobuf.Empty) returns (stream SessionEvent);
+  rpc RemoveSession (RemoveSessionRequest) returns (google.protobuf.Empty);
+}
+
+message SessionEvent {
+  SessionEventType type = 1;
+  BeaconSession session = 2;
+}
+
+enum SessionEventType {
+  SESSION_EVENT_UNKNOWN        = 0;
+  SESSION_EVENT_NEW            = 1;
+  SESSION_EVENT_CHECKIN        = 2;
+  SESSION_EVENT_STATUS_CHANGED = 3;
+  SESSION_EVENT_REMOVED        = 4;
+}
+
+message BeaconSession {
+  uint32 listener_id                   = 1;
+  uint32 session_id                    = 2;
+  string username                      = 3;
+  string hostname                      = 4;
+  string process                       = 5;
+  uint32 process_id                    = 6;
+  int64 flags                          = 7;
+  uint32 sleep                         = 8;
+  uint32 jitter                        = 9;
+  google.protobuf.Timestamp first_seen = 10;
+  google.protobuf.Timestamp last_seen  = 11;
+  SessionHealth health                 = 12;
+}
+
+enum SessionHealth {
+  SESSION_HEALTH_UNKNOWN = 0;
+  SESSION_HEALTH_ACTIVE  = 1;
+  SESSION_HEALTH_LOST    = 2;
+  SESSION_HEALTH_DEAD    = 3;
+}
+
+message RemoveSessionRequest {
+  uint32 session_id = 1;
+}

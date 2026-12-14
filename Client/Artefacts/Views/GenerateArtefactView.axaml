@@ -1,0 +1,98 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:Client.Artefacts.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="Client.Artefacts.Views.GenerateArtefactView"
+             x:DataType="vm:GenerateArtefactViewModel">
+    
+    <DockPanel LastChildFill="True">
+        
+        <StackPanel DockPanel.Dock="Bottom" 
+                    Orientation="Horizontal"
+                    Margin="10"
+                    Spacing="10"
+                    HorizontalAlignment="Center">
+            <Button Content="Confirm" Command="{Binding ConfirmCommand}" />
+            <Button Content="Cancel" Command="{Binding CancelCommand}" />
+        </StackPanel>
+        
+        <Grid DockPanel.Dock="Top"
+              ColumnDefinitions="Auto,*"
+              RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto"
+              Margin="10"
+              RowSpacing="10"
+              ColumnSpacing="10">
+        
+            <TextBlock Grid.Row="0" Grid.Column="0"
+                       VerticalAlignment="Center"
+                       Text="Listener:" />
+            
+            <Grid Grid.Row="0" Grid.Column="1"
+                  ColumnDefinitions="*,Auto"
+                  RowDefinitions="Auto"
+                  ColumnSpacing="10">
+                <TextBox Grid.Row="0" Grid.Column="0"
+                         Text="{Binding Listener.Name, FallbackValue=none}"
+                         IsEnabled="False"/>
+                <Button Grid.Row="0" Grid.Column="1"
+                        Content="..."
+                        Command="{Binding SelectListenerCommand}" />
+            </Grid>
+            
+            <TextBlock Grid.Row="1" Grid.Column="0"
+                       VerticalAlignment="Center"
+                       Text="x64:" />
+            
+            <CheckBox Grid.Row="1" Grid.Column="1" 
+                      IsChecked="{Binding X64}"/>
+            
+            <TextBlock Grid.Row="2" Grid.Column="0"
+                       VerticalAlignment="Center"
+                       Text="Sleep (secs):" />
+            
+            <NumericUpDown Grid.Row="2" Grid.Column="1"
+                           Increment="1"
+                           Minimum="0"
+                           Maximum="71582788"
+                           Value="{Binding Sleep}" />
+            
+            <TextBlock Grid.Row="3" Grid.Column="0"
+                       VerticalAlignment="Center"
+                       Text="Jitter (%):" />
+            
+            <NumericUpDown Grid.Row="3" Grid.Column="1"
+                           Increment="1"
+                           Minimum="0"
+                           Maximum="100"
+                           Value="{Binding Jitter}" />
+            
+            <TextBlock Grid.Row="4" Grid.Column="0"
+                       VerticalAlignment="Center"
+                       Text="Exit Function:" />
+            
+            <ComboBox Grid.Row="4" Grid.Column="1"
+                      ItemsSource="{Binding ExitFunctions}"
+                      SelectedItem="{Binding ExitFunction}" />
+            
+            <TextBlock Grid.Row="5" Grid.Column="0"
+                       VerticalAlignment="Center"
+                       Text="Output:" />
+            
+            <ComboBox Grid.Row="5" Grid.Column="1" 
+                      ItemsSource="{Binding Outputs}"
+                      SelectedItem="{Binding Output}"/>
+            
+            <TextBlock Grid.Row="6" Grid.Column="0"
+                       VerticalAlignment="Center"
+                       Text="Add to store:" />
+            
+            <CheckBox Grid.Row="6" Grid.Column="1" 
+                      IsChecked="{Binding AddToStore}" />
+        
+        </Grid>
+        
+    </DockPanel>
+    
+</UserControl>

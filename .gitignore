@@ -1,0 +1,6 @@
+.idea/
+[Dd]ebug/
+[Oo]bj/
+*.db
+*.db-shm
+*.db-wal
