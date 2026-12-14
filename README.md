@@ -6,6 +6,8 @@ Users can load Lua scripts to extend the client with new payload output types an
 
 The full documentation can be found on [GitBook](https://rasta-mouse.gitbook.io/crystalc2).
 
+![CrystalC2](https://github.com/rasta-mouse/CrystalC2/blob/master/screenshot.png?raw=true)
+
 ### Disclaimer
 
 To prevent it from being picked up by TAs, this framework does not implement any crypto or authentication.  It's intended for private labs only. 
