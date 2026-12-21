@@ -69,6 +69,12 @@ public sealed class SessionService(CallInvoker invoker)
         var req = new RemoveSessionRequest { SessionId = session.SessionId};
         _ = await _client.RemoveSessionAsync(req);
     }
+
+    public async Task RemoveSession(uint sessionId)
+    {
+        var req = new RemoveSessionRequest { SessionId = sessionId };
+        _ = await _client.RemoveSessionAsync(req);
+    }
     
     private static SessionModel ToModel(BeaconSession info)
     {

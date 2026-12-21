@@ -31,6 +31,12 @@
         <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="11.0.0" />
         <PackageReference Include="NLua" Version="1.7.9" />
         <PackageReference Include="ReactiveUI.Avalonia" Version="12.0.3"/>
+        <PackageReference Include="ModelContextProtocol" Version="2.5.0" />
+        <PackageReference Include="ModelContextProtocol.AspNetCore" Version="2.5.0" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <FrameworkReference Include="Microsoft.AspNetCore.App" />
     </ItemGroup>
 
     <ItemGroup>

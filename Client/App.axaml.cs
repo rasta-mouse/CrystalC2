@@ -1,9 +1,6 @@
 using System;
 using System.Collections.Generic;
-using System.Globalization;
-using System.IO;
 using System.Linq;
-using System.Text;
 using System.Threading.Tasks;
 using Avalonia;
 using Avalonia.Controls;
@@ -20,13 +17,13 @@ using Client.Main.ViewModels;
 using Client.Main.Views;
 using Client.Artefacts.Services;
 using Client.Artefacts.ViewModels;
+using Client.Mcp;
 using Client.Scripts.Services;
 using Client.Scripts.ViewModels;
 using Client.Sessions.Models;
 using Client.Sessions.Services;
 using Client.Sessions.ViewModels;
 using Client.Tasks.Services;
-using Grpc.Core;
 using Grpc.Core.Interceptors;
 using Grpc.Net.Client;
 using Microsoft.Extensions.DependencyInjection;
@@ -129,6 +126,9 @@ public sealed class App : Application
 
         SeedBuiltInCommands(sp.GetRequiredService<ICommandRegistry>());
 
+        var mcp = new CrystalMcpServer();
+        _ = mcp.StartAsync(ss, ls, ts, cpl, sp.GetRequiredService<ICommandRegistry>());
+
         var store = sp.GetRequiredService<IClientStateStore>();
         store.Load();
 
@@ -176,6 +176,7 @@ public sealed class App : Application
             stopping = true;
             e.Cancel = true;
 
+            await mcp.DisposeAsync();
             await cpl.Stop();
 
             store.Current.Scripts = scriptService.Scripts
@@ -315,15 +316,15 @@ public sealed class App : Application
             CommandId = CommandCallbacks.SleepCommandId,
             Name = "Sleep",
             Alias = "sleep",
-            Description = "Change the sleep time",
+            Description = "Change the sleep interval (seconds) and optional jitter percentage",
             Usages =
             [
                 new CommandUsage
                 {
                     Arguments =
                     [
-                        new CommandArgument { Name = "interval", Optional = false },
-                        new CommandArgument { Name = "jitter", Optional = true }
+                        new CommandArgument { Name = "seconds", Optional = false },
+                        new CommandArgument { Name = "jitter_%", Optional = true }
                     ]
                 }
             ],
