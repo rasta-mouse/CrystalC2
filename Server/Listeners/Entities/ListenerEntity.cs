@@ -25,7 +25,7 @@ public sealed class ListenerEntity : EntityBase
     {
         var listener = new ListenerEntity
         {
-            Id = BitConverter.ToUInt32(Guid.CreateVersion7().ToByteArray()),
+            Id = BitConverter.ToUInt32(Guid.NewGuid().ToByteArray()),
             Name = name,
             BindPort = bindPort,
             X86FileName = x86FileName,

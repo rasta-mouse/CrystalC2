@@ -30,7 +30,7 @@ public static class Program
         {
             var csb = new SqliteConnectionStringBuilder
             {
-                DataSource = "data.db",
+                DataSource = Path.Combine(AppContext.BaseDirectory, "data.db"),
                 Mode = SqliteOpenMode.ReadWriteCreate,
                 Cache = SqliteCacheMode.Shared
             };

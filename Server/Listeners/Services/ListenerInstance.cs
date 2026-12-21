@@ -70,41 +70,46 @@ public sealed class ListenerInstance
     {
         var ns = client.GetStream();
 
-        while (client.Connected)
+        try
         {
-            // read inbound data
-            var bType = new byte[4];
-            await ns.ReadExactlyAsync(bType, 0, 4);
+            while (client.Connected)
+            {
+                // read inbound data
+                var bType = new byte[4];
+                await ns.ReadExactlyAsync(bType, 0, 4);
 
-            var bLen = new byte[4];
-            await ns.ReadExactlyAsync(bLen, 0, 4);
+                var bLen = new byte[4];
+                await ns.ReadExactlyAsync(bLen, 0, 4);
 
-            var len = BinaryPrimitives.ReadInt32LittleEndian(bLen);
-            
-            var data = new byte[len];
-            await ns.ReadExactlyAsync(data, 0, len);
-            
-            // mash it all together
-            var buffer = new byte[len + 8];
-            Buffer.BlockCopy(bType, 0, buffer, 0, 4);
-            Buffer.BlockCopy(bLen, 0, buffer, 4, 4);
-            Buffer.BlockCopy(data, 0, buffer, 8, len);
-        
-            // yeet it
-            await using var scope = _factory.CreateAsyncScope();
-            var bridge = scope.ServiceProvider.GetRequiredService<C2Bridge>();
+                var len = BinaryPrimitives.ReadInt32LittleEndian(bLen);
 
-            var downstream = await bridge.HandleInboundData(Id, buffer);
-            
-            // write length
-            BinaryPrimitives.WriteInt32LittleEndian(bLen, downstream.Length);
-            await ns.WriteAsync(bLen);
-            
-            // write data
-            await ns.WriteAsync(downstream);
+                var data = new byte[len];
+                await ns.ReadExactlyAsync(data, 0, len);
+
+                // mash it all together
+                var buffer = new byte[len + 8];
+                Buffer.BlockCopy(bType, 0, buffer, 0, 4);
+                Buffer.BlockCopy(bLen, 0, buffer, 4, 4);
+                Buffer.BlockCopy(data, 0, buffer, 8, len);
+
+                // yeet it
+                await using var scope = _factory.CreateAsyncScope();
+                var bridge = scope.ServiceProvider.GetRequiredService<C2Bridge>();
+
+                var downstream = await bridge.HandleInboundData(Id, buffer);
+
+                // write length
+                BinaryPrimitives.WriteInt32LittleEndian(bLen, downstream.Length);
+                await ns.WriteAsync(bLen);
+
+                // write data
+                await ns.WriteAsync(downstream);
+            }
         }
-        
-        client.Dispose();
+        finally
+        {
+            client.Dispose();
+        }
     }
 
     public void Stop()

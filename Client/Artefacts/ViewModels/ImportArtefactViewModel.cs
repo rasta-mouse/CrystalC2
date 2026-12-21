@@ -37,8 +37,8 @@ public sealed class ImportArtefactViewModel : DialogViewModel<bool>
         var result = await _dialogs.OpenFilePickerAsync(
             new FilePickerOpenOptions
             {
-                Title = "Select Artefacts",
-                AllowMultiple = true
+                Title = "Select Artefact",
+                AllowMultiple = false
             });
         
         if (result.Count == 0)
